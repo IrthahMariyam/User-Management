@@ -7,6 +7,7 @@ const saltRounds = 10;
 //User registration
 const userSignup = async (req, res) => {
   try {
+    
     const { name, email, password } = req.body;
     const existing = await User.findOne({ email: email });
     if (existing) {
@@ -41,6 +42,7 @@ const userSignup = async (req, res) => {
 //User Login
 const userLogin = async (req, res) => {
   try {
+     
     const { email, password } = req.body;
     const user = await User.findOne({ email: email });
 

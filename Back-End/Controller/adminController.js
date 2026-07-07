@@ -5,6 +5,7 @@ const bcrypt = require("bcrypt");
 //const env = require("dotenv").config();
 const AdminsignUp=async(req,res)=>{
 try{
+
       const {email,password}=req.body;
       const hashedPassword=await bcrypt.hash(password,10)
       const Adminn=new Admin({
@@ -24,12 +25,14 @@ catch(error){
 //Admin Login
 const AdminLoginPage = async (req, res) => {
   try {
+    
     const { email, password } = req.body;
     const admin = await Admin.findOne({ email: email });
     if (!admin) {
       return res.status(400).json({ msg: "Admin doesn't exists" });
     }
-    if (admin.password !== password) {
+    const isMatch = await bcrypt.compare(password, admin.password);
+    if (!isMatch) {
       return res.status(400).json({ msg: "Password not match" });
     }
     const token = jwt.sign({ id: admin._id }, process.env.JWT_SECRET, {
